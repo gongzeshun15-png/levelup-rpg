@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<title>LEVEL UP — 自分磨きRPG</title>
+<style>
+:root{--bg:#0b1020;--card:#141b31;--card2:#1b2440;--text:#f5f7ff;--muted:#9aa7c7;--accent:#7c5cff;--accent2:#20d9a2;--gold:#ffd166;--danger:#ff6b7a;--line:#293452}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#26356b 0,#0b1020 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{width:min(100%,560px);margin:auto;padding-bottom:90px}.top{padding:22px 18px 12px;position:sticky;top:0;background:linear-gradient(#0b1020f2,#0b1020d9,transparent);backdrop-filter:blur(10px);z-index:5}
+.logo{font-weight:900;letter-spacing:2px;font-size:12px;color:#b9b1ff}.hero{display:flex;align-items:center;gap:14px;margin-top:8px}
+.avatar{width:66px;height:66px;border-radius:20px;background:linear-gradient(145deg,#8c6cff,#3c2c9f);display:grid;place-items:center;font-size:32px;box-shadow:0 12px 30px #0005}
+h1{font-size:23px;margin:0 0 3px}.sub{color:var(--muted);font-size:13px}
+.xp{margin-top:13px}.xphead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}.bar{height:9px;background:#252e49;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--accent),#b56cff);border-radius:99px;transition:.35s}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:8px 14px;position:sticky;bottom:0;background:#0b1020f2;backdrop-filter:blur(12px);z-index:10;border-top:1px solid var(--line)}
+nav button{background:transparent;border:0;color:var(--muted);padding:9px 2px;border-radius:12px;font-size:11px}nav button.active{background:var(--card2);color:white}.icon{font-size:19px;display:block;margin-bottom:2px}
+main{padding:8px 14px}.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:linear-gradient(145deg,#151d34,#11182b);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 10px 28px #0002}.card h3{margin:0 0 10px;font-size:14px}.big{font-size:27px;font-weight:900}.muted{color:var(--muted);font-size:12px}
+.stat{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.stat b{font-size:14px}.pill{font-size:11px;padding:5px 8px;border-radius:99px;background:#222d4c;color:#cbd3eb}
+.section{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 10px}.section h2{font-size:16px;margin:0}.link{color:#aaa0ff;font-size:12px}
+.quest{display:flex;gap:12px;align-items:center;margin:9px 0;padding:13px;border-radius:16px;background:#151d34;border:1px solid var(--line)}.qicon{width:43px;height:43px;border-radius:13px;background:#222d4c;display:grid;place-items:center;font-size:21px}.qbody{flex:1}.qbody strong{display:block;font-size:14px}.reward{font-size:11px;color:var(--gold);margin-top:3px}.done{opacity:.55}.done .qbody strong{text-decoration:line-through}
+button.action{border:0;border-radius:12px;padding:10px 13px;background:var(--accent);color:#fff;font-weight:800}.donebtn{background:#273250!important;color:#9aa7c7!important}
+.heroCard{background:linear-gradient(145deg,#241e53,#171c38);border-color:#51458d;padding:18px}.boss{font-size:12px;color:#c7bfff}.bossname{font-size:20px;font-weight:900;margin:4px 0 10px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#151d34;color:#aeb8d4;padding:8px 11px;border-radius:99px}.tabs button.sel{background:#30285f;color:#fff;border-color:#5e50a6}
+input,textarea{width:100%;background:#0e1528;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;outline:none}textarea{min-height:90px;resize:vertical}
+.empty{text-align:center;color:var(--muted);padding:28px}.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#111;padding:12px 16px;border-radius:99px;font-weight:800;font-size:13px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.levelup{position:fixed;inset:0;background:#080b16dd;display:none;place-items:center;z-index:40}.levelup.show{display:grid}.levelbox{text-align:center;background:linear-gradient(145deg,#252052,#121a32);border:1px solid #6757bb;border-radius:25px;padding:32px;width:min(88%,360px);animation:pop .3s}.levelbox .lv{font-size:48px;font-weight:1000;color:var(--gold)}@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+small{color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#1b2540;display:grid;place-items:center;font-size:11px}.day.good{background:#246b58}.day.today{outline:2px solid #8c7cff}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="logo">LEVEL UP / SELF GROWTH RPG</div>
+<div class="hero"><div class="avatar">⚔️</div><div><h1 id="playerName">PLAYER</h1><div class="sub">今日も、昨日の自分を1つ超える。</div></div></div>
+<div class="xp"><div class="xphead"><span id="levelText">Lv.1 新米</span><span id="xpText">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpFill"></div></div></div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+<div class="grid">
+<div class="card"><div class="muted">現在レベル</div><div class="big" id="lvBig">1</div><div class="pill" id="titlePill">新米</div></div>
+<div class="card"><div class="muted">連続達成</div><div class="big">🔥 <span id="streak">0</span></div><div class="muted">days</div></div>
+</div>
+<div class="section"><h2>今日のクエスト</h2><span class="link" onclick="go('quests')">すべて見る →</span></div>
+<div id="homeQuests"></div>
+<div class="section"><h2>今日のステータス</h2></div>
+<div class="card">
+<div class="stat"><span>💪 行動力</span><b id="sAction">1</b></div><div class="bar"><div class="fill" id="bAction"></div></div>
+<div class="stat"><span>🧠 集中力</span><b id="sFocus">1</b></div><div class="bar"><div class="fill" id="bFocus"></div></div>
+<div class="stat"><span>🌱 習慣力</span><b id="sHabit">1</b></div><div class="bar"><div class="fill" id="bHabit"></div></div>
+<div class="stat"><span>✨ 生活力</span><b id="sLife">1</b></div><div class="bar"><div class="fill" id="bLife"></div></div>
+</div>
+</section>
+
+<section id="quests" class="screen">
+<div class="section"><h2>クエストボード</h2><span class="muted">毎日更新</span></div>
+<div class="tabs"><button class="sel" onclick="filterQ('all',this)">すべて</button><button onclick="filterQ('action',this)">行動</button><button onclick="filterQ('focus',this)">集中</button><button onclick="filterQ('life',this)">生活</button></div>
+<div id="questList"></div>
+</section>
+
+<section id="status" class="screen">
+<div class="section"><h2>キャラクター</h2></div>
+<div class="heroCard card"><div class="boss">CURRENT CLASS</div><div class="bossname" id="className">BEGINNER</div><div class="muted">レベルが上がるほど、新しい自分が解放される。</div></div>
+<div class="section"><h2>能力値</h2></div>
+<div id="stats"></div>
+<div class="section"><h2>実績</h2></div>
+<div class="grid" id="achievements"></div>
+</section>
+
+<section id="log" class="screen">
+<div class="section"><h2>成長ログ</h2></div>
+<div class="card"><div class="muted">今日の一言</div><br><textarea id="memo" placeholder="今日できたこと、明日の目標を書こう。"></textarea><br><br><button class="action" onclick="saveMemo()">保存する</button></div>
+<div class="section"><h2>30日記録</h2></div><div class="card"><div class="calendar" id="calendar"></div></div>
+<div class="section"><h2>設定</h2></div>
+<div class="card"><div class="muted">プレイヤー名</div><br><input id="nameInput" maxlength="16" placeholder="名前を入力"><br><br><button class="action" onclick="saveName()">変更</button><button class="action donebtn" style="float:right" onclick="resetGame()">最初から</button></div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="go('home',this)"><span class="icon">🏠</span>ホーム</button>
+<button onclick="go('quests',this)"><span class="icon">⚔️</span>クエスト</button>
+<button onclick="go('status',this)"><span class="icon">📊</span>能力値</button>
+<button onclick="go('log',this)"><span class="icon">📖</span>ログ</button>
+<button onclick="go('dungeon',this)"><span class="icon">🏰</span>ダンジョン</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="levelup" id="levelup"><div class="levelbox"><div>LEVEL UP!</div><div class="lv" id="newLv">2</div><div id="newTitle">新しい称号を獲得</div><br><button class="action" onclick="closeLevel()">続ける</button></div></div>
+
+<script>
+const base=[
+{id:1,icon:"🏃",name:"10分だけ運動する",cat:"action",xp:25,desc:"散歩・ストレッチなど、無理のない運動を10分",stat:"action"},
+{id:2,icon:"📚",name:"20分集中する",cat:"focus",xp:25,desc:"勉強・読書・練習を20分",stat:"focus"},
+{id:3,icon:"🧹",name:"身の回りを整える",cat:"life",xp:20,desc:"机や部屋を5分だけ片付ける",stat:"life"},
+{id:4,icon:"💧",name:"水分をとる",cat:"life",xp:15,desc:"こまめに水分補給する",stat:"life"},
+{id:5,icon:"📝",name:"今日の振り返り",cat:"focus",xp:20,desc:"今日できたことを1つ書く",stat:"focus"},
+{id:6,icon:"🎯",name:"今日の最重要タスク",cat:"action",xp:35,desc:"一番大事なことを1つ終わらせる",stat:"action"}
+];
+const titles=["新米","見習い","挑戦者","努力家","習慣の戦士","自己管理者","成長の達人","自分磨きマスター","LIMIT BREAKER"];
+let data=JSON.parse(localStorage.getItem("levelupRPG")||"null")||{name:"PLAYER",xp:0,level:1,streak:0,last:"",done:{},stats:{action:1,focus:1,habit:1,life:1},days:{},memo:{}};
+let filter="all";
+function today(){return new Date().toISOString().slice(0,10)}
+function key(id){return today()+"_"+id}
+function levelFromXP(xp){let l=1;let need=100;let remain=xp;while(remain>=need){remain-=need;l++;need=Math.round(100+(l-1)*35)}return {l,remain,need}}
+function save(){localStorage.setItem("levelupRPG",JSON.stringify(data))}
+
+/* ===== Dungeon expansion ===== */
+const ITEM_NAMES=[
+"鉄鉱石","銅鉱石","銀鉱石","金鉱石","黒曜石","月光石","星屑","古代の木材","魔法の草","青い花",
+"赤い花","白い花","薬草","毒消し草","火種","水晶片","風の羽","獣の皮","狼の牙","ゴブリンの角",
+"スライム核","小さな骨","硬い甲羅","竜の鱗","雷石","氷片","闇の欠片","光の欠片","妖精の粉","精霊の雫",
+"回復薬","上級回復薬","超回復薬","力の薬","守りの薬","速さの薬","集中薬","幸運薬","炎の巻物","氷の巻物",
+"雷の巻物","風の巻物","光の巻物","闇の巻物","鉄の剣","鋼の剣","銀の剣","金の剣","黒曜剣","月影剣",
+"木の盾","鉄の盾","鋼の盾","銀の盾","金の盾","星盾","旅人の帽子","魔導帽","鉄兜","竜兜",
+"革鎧","鉄鎧","鋼鎧","銀鎧","金鎧","星鎧","盗賊の手袋","騎士の手袋","賢者の指輪","幸運の指輪",
+"炎の指輪","氷の指輪","雷の指輪","風の指輪","光の指輪","闇の指輪","再生の指輪","力の護符","守りの護符","知恵の護符",
+"旅人の靴","疾風の靴","忍び足","古代コイン","迷宮コイン","金の鍵","銀の鍵","古びた地図","破れた日記","謎の石板",
+"王家の紋章","竜の心臓","精霊の核","時の砂","虚無の欠片","虹の結晶","英雄の証","深淵の花","未鑑定の宝珠","？？？の欠片",
+"小さな宝箱","青宝箱","金宝箱","ミミックの牙","ボスの角","ボスの心臓","幻の種","世界樹の葉","不思議な卵","古代の鍵"
+];
+const RECIPES=[
+["鉄の剣",["鉄鉱石","古代の木材"],2],["鋼の剣",["鉄の剣","銀鉱石"],4],["銀の剣",["鋼の剣","銀鉱石","光の欠片"],6],
+["黒曜剣",["黒曜石","闇の欠片","鉄の剣"],10],["月影剣",["月光石","銀の剣","闇の欠片"],15],
+["回復薬",["薬草","青い花"],2],["上級回復薬",["回復薬","魔法の草"],4],["超回復薬",["上級回復薬","世界樹の葉"],10],
+["力の薬",["赤い花","火種"],3],["幸運薬",["妖精の粉","古代コイン"],7],["疾風の靴",["風の羽","旅人の靴"],8],
+["再生の指輪",["精霊の雫","光の欠片","賢者の指輪"],12],["星盾",["星屑","金の盾","虹の結晶"],20],
+["英雄の証",["王家の紋章","竜の心臓","時の砂"],30],["深淵の花",["深淵の花","虚無の欠片"],40]
+];
+const SKILLS=[
+["観察者","同じ階層を全探索すると宝箱発見率UP","floor"],["採取眼","素材入手量が少し増える","gather"],
+["連撃","現実のクエストを3つ連続達成すると戦闘開始時に追加攻撃","streak"],
+["錬金術師","5種類の合成を発見すると合成報酬UP","craft"],["隠し歩法","秘密部屋を3つ発見すると回避率UP","secret"],
+["限界突破","Lv.10到達で戦闘力に大きな補正","level"],["深層適応","第10層到達で深層探索ボーナス","deep"],["？？？","条件不明。迷宮の奥に答えがある。","mystery"]
+];
+if(!data.dungeon)data.dungeon={floor:1,room:1,hp:100,coins:0,secrets:0,inventory:{},crafted:[],skills:[],visited:{},boss:false};
+function itemCount(n){return data.dungeon.inventory[n]||0}
+function addItem(n,c=1){data.dungeon.inventory[n]=(data.dungeon.inventory[n]||0)+c}
+function power(){return 10+data.level*4+data.stats.action*2+data.stats.focus+data.stats.habit+data.dungeon.skills.length*4}
+function roomSeed(){return (data.dungeon.floor*97+data.dungeon.room*31)%100}
+function roomType(){let x=roomSeed();if(data.dungeon.room===12)return"boss";if(x<18)return"treasure";if(x<35)return"battle";if(x<50)return"gather";if(x<62)return"secret";if(x<75)return"event";return"empty"}
+function renderDungeon(){
+let d=data.dungeon;document.getElementById("floorNum").textContent=d.floor;document.getElementById("roomNum").textContent=d.room+"/12";
+document.getElementById("floorFill").style.width=((d.room-1)/11*100)+"%";document.getElementById("hp").textContent=d.hp;document.getElementById("power").textContent=power();document.getElementById("coins").textContent=d.coins;document.getElementById("secrets").textContent=d.secrets;
+let t=roomType(), title="",body="",btn="";
+if(t==="battle"){let enemy=["スライム","ゴブリン","迷宮狼","石像兵","影の騎士"][Math.min(4,Math.floor(d.floor/3))];let ep=8+d.floor*5;title="⚔️ "+enemy+" が現れた";body=`敵戦闘力 ${ep} / あなた ${power()}`;btn=`<button class="action" onclick="fight()">戦う</button>`}
+if(t==="treasure"){title="💎 宝箱を発見";body="開けるとアイテムとコインを獲得。";btn=`<button class="action" onclick="treasure()">開ける</button>`}
+if(t==="gather"){title="🌿 採取ポイント";body="素材を採取できる。観察力が高いほど追加発見。";btn=`<button class="action" onclick="gather()">採取する</button>`}
+if(t==="secret"){title="🕯️ 隠し部屋の気配";body="壁の向こうに何かある……。";btn=`<button class="action" onclick="secretRoom()">秘密を探す</button>`}
+if(t==="event"){title="❓ 謎の祭壇";body="コイン10枚を供えると、何かが起きる。";btn=`<button class="action" onclick="altar()">供える</button>`}
+if(t==="boss"){title="👑 FLOOR BOSS";body=`第${d.floor}層の守護者。勝利すると次の階層へ進める。`;btn=`<button class="action" onclick="bossFight()">ボス戦</button>`}
+if(t==="empty"){title="🌙 静かな部屋";body="何もないように見える……探索を続けよう。";btn=`<button class="action" onclick="nextRoom()">次の部屋へ</button>`}
+document.getElementById("roomCard").innerHTML=`<h3>${title}</h3><div class="muted">${body}</div><br>${btn}`;
+let inv=Object.entries(d.inventory).filter(x=>x[1]>0).slice(0,8);document.getElementById("inventory").innerHTML=inv.length?inv.map(x=>`<div class="quest"><div class="qicon">🎒</div><div class="qbody"><strong>${x[0]}</strong><div class="muted">所持数 ${x[1]}</div></div></div>`).join(""):`<div class="empty">まだアイテムがない</div>`;
+document.getElementById("recipes").innerHTML=RECIPES.map((r,i)=>`<div class="quest"><div class="qicon">⚗️</div><div class="qbody"><strong>${r[0]}</strong><div class="muted">${r[1].join(" ＋ ")} → 必要数 ${r[2]}</div></div><button class="action ${canCraft(r)?"":"donebtn"}" onclick="craft(${i})">${canCraft(r)?"合成":"不足"}</button></div>`).join("");
+document.getElementById("skills").innerHTML=SKILLS.map((x,i)=>`<div class="quest ${d.skills.includes(i)?"done":""}"><div class="qicon">${d.skills.includes(i)?"✨":"🔒"}</div><div class="qbody"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></div></div>`).join("");
+}
+function canCraft(r){return r[1].every(n=>itemCount(n)>0)}
+function consume(n){data.dungeon.inventory[n]--;if(data.dungeon.inventory[n]<=0)delete data.dungeon.inventory[n]}
+function nextRoom(){if(data.dungeon.room<12)data.dungeon.room++;else data.dungeon.room=12;save();renderDungeon()}
+function fight(){let d=data.dungeon, ep=8+d.floor*5;if(power()>=ep){d.coins+=5+d.floor;addItem(["狼の牙","ゴブリンの角","スライム核","鉄鉱石"][d.floor%4]);toast("勝利！ 戦利品を獲得");nextRoom()}else{d.hp=Math.max(1,d.hp-(ep-power()+3));toast("苦戦した… HP -"+(ep-power()+3));renderDungeon();save()}}
+function bossFight(){let d=data.dungeon, ep=25+d.floor*12;if(power()+d.floor*2>=ep){d.coins+=30+d.floor*10;addItem("ボスの角");addItem("ボスの心臓");d.floor++;d.room=1;d.hp=100;toast("ボス撃破！ 次の階層へ！ 👑");unlock(6);renderDungeon()}else{d.hp=Math.max(1,d.hp-20);toast("まだ力が足りない…");renderDungeon()}}
+function treasure(){let d=data.dungeon;let rare=["金の鍵","青宝箱","銀鉱石","金鉱石","月光石","星屑","古代コイン","未鑑定の宝珠"];addItem(rare[(d.floor+d.room+data.xp)%rare.length]);d.coins+=10+d.floor;toast("宝箱を開けた！");nextRoom()}
+function gather(){let d=data.dungeon;let mats=["鉄鉱石","銅鉱石","薬草","青い花","赤い花","水晶片","風の羽","魔法の草","火種","黒曜石"];addItem(mats[(d.floor*3+d.room)%mats.length],1+(data.stats.habit>=5?1:0));toast("素材を採取！");nextRoom()}
+function secretRoom(){let d=data.dungeon;d.secrets++;d.coins+=20;addItem(["謎の石板","古びた地図","破れた日記","虚無の欠片","？？？の欠片"][d.secrets%5]);unlock(4);toast("隠し部屋を発見！ 🔥");nextRoom()}
+function altar(){let d=data.dungeon;if(d.coins>=10){d.coins-=10;addItem("精霊の雫");if(Math.random()<.35){unlock(7);toast("祭壇が反応した……隠しスキルが開いた！")}else toast("精霊の雫を入手");nextRoom()}else toast("コインが足りない")}
+function craft(i){let r=RECIPES[i];if(!canCraft(r))return;r[1].forEach(consume);addItem(r[0]);data.dungeon.crafted.push(r[0]);data.dungeon.coins+=r[2];if(data.dungeon.crafted.length>=5)unlock(3);toast("合成成功！ "+r[0]+" を作成");renderDungeon();save()}
+function unlock(i){if(!data.dungeon.skills.includes(i)){data.dungeon.skills.push(i);toast("隠しスキル解放！ "+SKILLS[i][0]);save()}}
+function showItems(){alert("全アイテム数："+ITEM_NAMES.length+"個\\n所持中："+Object.keys(data.dungeon.inventory).length+"種類\\n\\n"+ITEM_NAMES.join("・"))}
+function render(){/* preserve original renderer below */ let old=data.level,L=levelFromXP(data.xp);data.level=L.l;document.getElementById("playerName").textContent=data.name;document.getElementById("lvBig").textContent=L.l;document.getElementById("streak").textContent=data.streak;document.getElementById("levelText").textContent="Lv."+L.l+" "+titles[Math.min(titles.length-1,Math.floor((L.l-1)/2))];document.getElementById("titlePill").textContent=titles[Math.min(titles.length-1,Math.floor((L.l-1)/2))];document.getElementById("xpText").textContent=L.remain+" / "+L.need+" XP";document.getElementById("xpFill").style.width=(L.remain/L.need*100)+"%";["action","focus","habit","life"].forEach(s=>{document.getElementById("s"+s[0].toUpperCase()+s.slice(1)).textContent=data.stats[s];document.getElementById("b"+s[0].toUpperCase()+s.slice(1)).style.width=Math.min(100,data.stats[s]*5)+"%"});renderQuests();renderStats();renderCalendar();document.getElementById("memo").value=data.memo[today()]||"";renderDungeon();save()}
+
+function renderQuests(){
+let arr=base.filter(q=>filter==="all"||q.cat===filter), html="";
+arr.forEach(q=>{let done=!!data.done[key(q.id)];html+=`<div class="quest ${done?"done":""}"><div class="qicon">${q.icon}</div><div class="qbody"><strong>${q.name}</strong><div class="muted">${q.desc}</div><div class="reward">+${q.xp} XP</div></div><button class="action ${done?"donebtn":""}" onclick="complete(${q.id})">${done?"✓":"達成"}</button></div>`});
+document.getElementById("questList").innerHTML=html;document.getElementById("homeQuests").innerHTML=arr.slice(0,3).map(q=>{let d=!!data.done[key(q.id)];return `<div class="quest ${d?"done":""}"><div class="qicon">${q.icon}</div><div class="qbody"><strong>${q.name}</strong><div class="reward">+${q.xp} XP</div></div><button class="action ${d?"donebtn":""}" onclick="complete(${q.id})">${d?"✓":"達成"}</button></div>`}).join("");
+}
+function complete(id){
+let q=base.find(x=>x.id===id), k=key(id);if(data.done[k])return;
+let before=data.level;data.done[k]=1;data.xp+=q.xp;data.stats[q.stat]++;data.stats.habit++;
+if(!data.days[today()])data.days[today()]=0;data.days[today()]++;
+if(data.days[today()]===1){let y=new Date(Date.now()-864e5).toISOString().slice(0,10);data.streak=(data.days[y]?data.streak+1:1)}
+toast("クエスト達成！ +"+q.xp+" XP ✨");render();
+}
+function filterQ(f,b){filter=f;document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");renderQuests()}
+function go(id,b){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active")}
+function renderStats(){let labels={action:["💪","行動力"],focus:["🧠","集中力"],habit:["🌱","習慣力"],life:["✨","生活力"]};document.getElementById("stats").innerHTML=Object.entries(labels).map(([k,v])=>`<div class="card" style="margin:9px 0"><div class="stat"><span>${v[0]} ${v[1]}</span><b>Lv.${data.stats[k]}</b></div><div class="bar"><div class="fill" style="width:${Math.min(100,data.stats[k]*5)}%"></div></div></div>`).join("");document.getElementById("className").textContent=titles[Math.min(titles.length-1,Math.floor((data.level-1)/2))].toUpperCase();document.getElementById("achievements").innerHTML=[["🔥","3日連続",data.streak>=3],["⚔️","10クエスト",Object.keys(data.done).length>=10],["🌱","習慣Lv.10",data.stats.habit>=10],["🏆","Lv.5到達",data.level>=5]].map(a=>`<div class="card" style="text-align:center;opacity:${a[2]?1:.45}"><div style="font-size:26px">${a[0]}</div><b>${a[1]}</b></div>`).join("")}
+function renderCalendar(){let h="";for(let i=29;i>=0;i--){let d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10);h+=`<div class="day ${data.days[k]?"good":""} ${k===today()?"today":""}" title="${k}">${d.getDate()}</div>`}document.getElementById("calendar").innerHTML=h}
+function saveMemo(){data.memo[today()]=document.getElementById("memo").value;save();toast("ログを保存した！ 📖")}
+function saveName(){let n=document.getElementById("nameInput").value.trim();if(n){data.name=n;save();render();toast("プレイヤー名を変更！")}}
+function resetGame(){if(confirm("本当に最初からやり直しますか？")){localStorage.removeItem("levelupRPG");location.reload()}}
+function closeLevel(){document.getElementById("levelup").classList.remove("show")}
+let toastTimer;function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),1800)}
+render();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body>
+</html>
